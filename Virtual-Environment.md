@@ -1,1 +1,1 @@
-# Virtual Environment
+This page describes the Docker-based virtual server setup.
