@@ -20,4 +20,6 @@ The entire hierarchy is described by a model stored in [data/model.json](https:/
     }
 }
 ```
+Property names starting with $ represent attributes that have automatically generated values. For example, the property `$port` will be set to a unique port number if not defined in a record. Some properties are inherited from parents if not defined in a record. For example, the property "server" will be implicitly set to `true in the "United States" record because the parent (root) server has it set to `true`.
+
 
