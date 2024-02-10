@@ -146,7 +146,7 @@ local     lost_db-root
 
 If you want to delete all volumes (after deleting the corresponding containers with `docker compose down`), run `docker volume prune -a` (the -a flag is necessary because the volumes are named).
 
-Each volume has the label "role" which is set to one of "resolver", "server", "publisher", "responder". The labels can be used, for example, to only delete LoST server volumes:
+Each volume has a "role" label which is set to one of "resolver", "server", "publisher", "responder". The labels can be used, for example, to only delete LoST server volumes:
 ```console
 docker volume prune -a --filter "label=role=server"
 ```
