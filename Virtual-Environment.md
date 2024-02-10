@@ -84,3 +84,5 @@ Downloading California.../home/janakj/lost/data/world/us/ca.geojson
 ...
 ```
 The polygons will be saved under `data/world` in the Git repository. The data is included in the LoST server docker contain. The LoST server can be configured to load selected polygons into its database using the environment variable LOAD_SHAPES.
+
+# Docker Containers
