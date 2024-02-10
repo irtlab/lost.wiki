@@ -132,6 +132,4 @@ $ docker compose --profile us up -d
 ...
 ```
 
-```
-
 The compose file currently defines two profiles: "us" and "eu". The profile "us" starts the main U.S. LoST server and one additional LoST server per U.S. state. The profile "eu" starts one LoST server per EU country.
