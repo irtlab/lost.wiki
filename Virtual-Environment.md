@@ -101,4 +101,4 @@ The PostgreSQL servers can be accessed from the host running the containers as f
 ```console
 $ psql "dbname=lost host=/run/postgresql/server/root user=lost-server"
 ```
-The UNIX domain sockets of all server-specific PostgreSQL databases are exposed under `/run/postgresql/server`. The resolver's PostgreSQL database is accessible through the UNIX domain socket in `/run/postgresql/resolver`.
+The UNIX domain sockets of all server-specific PostgreSQL databases are exposed under `/run/postgresql/server/*`. The resolver's PostgreSQL database is accessible through the UNIX domain socket in `/run/postgresql/resolver`.
