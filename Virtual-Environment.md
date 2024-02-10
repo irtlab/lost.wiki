@@ -94,3 +94,5 @@ The Docker Compose file [`data/compose.yml`](https://github.com/irtlab/lost/blob
   * One LoST server for each EU country
 
 The LoST resolver is configured to send all LoST requests to the root (world) LoST server. The root server delegates to the main U.S. server and the individual LoST servers for other top-level countries. The main U.S. server delegates to the LoST servers for individual U.S. states.
+
+Each entity uses two containers with names following the pattern "lost-db-*" and "lost-*". The former runs the entity's private PostgreSQL database. The latter runs the resolver, server, or other entity.
