@@ -68,4 +68,19 @@ Writing URL map to /home/janakj/lost/data/url-map.json
 
 The command also generates a URL mapping JSON file in [`data/url-map.json`](https://github.com/irtlab/lost/blob/main/data/url-map.json) by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
 
+## Fetching OpenStreetMap Polygons
 
+The LoST server Docker container includes GeoJSON boundary polygons for known countries and U.S. states downloaded from OpenSteetMap. Run `lost-model fetchall` to download all polygons mentioned in the model file:
+
+```console
+$ lost-model fetchall
+Loading model file /home/janakj/lost/data/model.json...
+Downloading United States.../home/janakj/lost/data/world/us.geojson
+Downloading Alabama.../home/janakj/lost/data/world/us/al.geojson
+Downloading Alaska.../home/janakj/lost/data/world/us/ak.geojson
+Downloading Arizona.../home/janakj/lost/data/world/us/az.geojson
+Downloading Arkansas.../home/janakj/lost/data/world/us/ar.geojson
+Downloading California.../home/janakj/lost/data/world/us/ca.geojson
+...
+```
+The polygons will be saved under `data/world` in the Git repository. The data is included in the LoST server docker contain. The LoST server can be configured to load selected polygons into its database using the environment variable LOAD_SHAPES.
