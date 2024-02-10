@@ -1,5 +1,7 @@
 This page describes the Docker-based virtual environment that can instantiate a hierarchy of LoST servers, responders, and publishers. This environment can be used for prototyping, testing, and performance evaluation.
 
+# The Model
+
 The entire hierarchy is described by a model stored in [data/model.json](https://github.com/irtlab/lost/blob/main/data/model.json). This file represents the single source of truth. All other files (Docker compose file, data to include in Docker containers) are generated from it. The model file consists of a hierarchy (tree) of records. Each record is a JSON object with a few attributes. If a record has children records, as is the case for the root or US servers, for example, then the record has a property called "children", for example:
 ```json
 {
@@ -32,5 +34,38 @@ The following properties are supported:
 | loadShapes | Yes       | string  | A glob pattern of .geojson files to load into the server          |
 | children   | No        | object  | A dictionary (object) of children objects                         |
 | profile    | Yes       | string  | A profile to apply to the generated docker compose service        |
+
+# Model Utility
+
+There is a new command line program called `lost-model` for working with the model. Run the program without any parameters to see what it can do:
+```console
+$ lost-model
+Usage: lost-model [OPTIONS] COMMAND [ARGS]...
+
+  LoST model
+
+Options:
+  -m, --model TEXT       JSON model file
+  -u, --url-prefix TEXT
+  --help                 Show this message and exit.
+
+Commands:
+  compose   Generate Docker compose file
+  fetchall  Fetch all OSM objects from the model
+```
+
+## Generating Docker Compose File
+
+The lost-model command "compose" generates a Docker Compose YAML file out of the model and a Jinja2 template file stored in `data/compose.yml.jinja2`. The compose file is written to `data/compose.yml` by default. This file is stored in Git.
+
+```console
+$ lost-model compose
+Loading model file /home/janakj/lost/data/model.json...
+Reading template /home/janakj/lost/data/compose.yml.jinja2...
+Writing output to /home/janakj/lost/data/compose.yml...
+Writing URL map to /home/janakj/lost/data/url-map.json
+```
+
+The command also generates a URL mapping JSON file in `data/url-map.json` by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
 
 
