@@ -133,3 +133,21 @@ $ docker compose --profile us up -d
 ```
 
 The compose file currently defines two profiles: "us" and "eu". The profile "us" starts the main U.S. LoST server and one additional LoST server per U.S. state. The profile "eu" starts one LoST server per EU country.
+
+## Purging Database Data
+
+The PostgreSQL database containers store data in named volumes. The volumes are persistent, i.e., they will remain on the system even when the corresponding database container is removed or recreated. To list all volumes use:
+```console
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     lost_db-resolver
+local     lost_db-root
+```
+
+If you want to delete all volumes, run `docker volume prune -a` (the -a flag is necessary because the volumes are named).
+
+Each volume has the label "role" which is set to one of "resolver", "server", "publisher", "responder". The labels can be used, for example, to only delete LoST server volumes:
+```console
+docker volume prune -a --filter "label=role=server"
+```
+The above command will wipe out all LoST server data, but it will retain the databases of LoST resolver and other entity types.
