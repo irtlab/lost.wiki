@@ -103,7 +103,7 @@ $ psql "dbname=lost host=/run/postgresql/server/root user=lost-server"
 ```
 The UNIX domain sockets of all server-specific PostgreSQL databases are exposed under `/run/postgresql/server/*`. The resolver's PostgreSQL database is accessible through the UNIX domain socket in `/run/postgresql/resolver`.
 
-To use the command `docker compose up -d` (in the folder with compose.yml) to start the containers. By default, only the LoST resolver and root LoST server containers will be started:
+To use the command `docker compose up -d` (in the folder with compose.yml) to start the containers. By default, only the LoST resolver and the root LoST server containers will be started:
 ```console
 $ docker compose up -d
 [+] Running 3/4
@@ -112,3 +112,26 @@ $ docker compose up -d
  ✔ Container lost-db-root      Started
  ✔ Container lost-server-root  Started
 ```
+
+To start additional servers, e.g., all the U.S. LoST servers, pass the argument `--profile us` to the command:
+```console
+$ docker compose --profile us up -d
+[+] Running 79/107
+...
+ ✔ Container lost-db-us-nc      Started
+ ✔ Container lost-db-us-va      Started
+ ✔ Container lost-db-us-co      Started
+ ✔ Container lost-db-us-fl      Started
+ ✔ Container lost-db-us-wy      Started
+ ✔ Container lost-db-us-hi      Started
+ ✔ Container lost-db-us-az      Started
+ ✔ Container lost-db-us-ca      Started
+ ✔ Container lost-db-us-ut      Started
+ ✔ Container lost-db-us-id      Started
+ ✔ Container lost-db-us-wa      Started
+...
+```
+
+```
+
+The compose file currently defines two profiles: "us" and "eu". The profile "us" starts the main U.S. LoST server and one additional LoST server per U.S. state. The profile "eu" starts one LoST server per EU country.
