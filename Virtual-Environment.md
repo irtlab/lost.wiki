@@ -95,4 +95,10 @@ The Docker Compose file [`data/compose.yml`](https://github.com/irtlab/lost/blob
 
 The LoST resolver is configured to send all LoST requests to the root (world) LoST server. The root server delegates to the main U.S. server and the individual LoST servers for other top-level countries. The main U.S. server delegates to the LoST servers for individual U.S. states.
 
-Each entity uses two containers with names following the pattern "lost-db-*" and "lost-*". The former runs the entity's private PostgreSQL database. The latter runs the resolver, server, or other entity.
+Each entity uses two containers with names following the pattern "lost-db-*" and "lost-{resolver,server}-*". The former runs the entity's private PostgreSQL database. The latter runs the resolver, server, or other entity type.
+
+The PostgreSQL servers can be accessed from the host running the containers as follows:
+```console
+$ psql "dbname=lost host=/run/postgresql/server/root user=lost-server"
+```
+The UNIX domain sockets of all server-specific PostgreSQL databases are exposed under `/run/postgresql/server`. The resolver's PostgreSQL database is accessible through the UNIX domain socket in `/run/postgresql/resolver`.
