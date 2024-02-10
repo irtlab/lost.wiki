@@ -102,3 +102,13 @@ The PostgreSQL servers can be accessed from the host running the containers as f
 $ psql "dbname=lost host=/run/postgresql/server/root user=lost-server"
 ```
 The UNIX domain sockets of all server-specific PostgreSQL databases are exposed under `/run/postgresql/server/*`. The resolver's PostgreSQL database is accessible through the UNIX domain socket in `/run/postgresql/resolver`.
+
+To use the command `docker compose up` (in the folder with compose.yml) to start the containers. By default, only the LoST resolver and root LoST server containers will be started:
+```console
+$ docker compose up -d
+[+] Running 3/4
+ ⠹ Network data_default        Created
+ ✔ Container lost-db-resolver  Started
+ ✔ Container lost-db-root      Started
+ ✔ Container lost-server-root  Started
+```
