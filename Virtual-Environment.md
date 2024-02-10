@@ -56,7 +56,7 @@ Commands:
 
 ## Generating Docker Compose File
 
-The lost-model command "compose" generates a Docker Compose YAML file out of the model and a Jinja2 template file stored in `data/compose.yml.jinja2`. The compose file is written to `data/compose.yml` by default. This file is stored in Git.
+The lost-model command "compose" generates a Docker Compose YAML file out of the model and a Jinja2 template file stored in `data/compose.yml.jinja2`. The compose file is written to [`data/compose.yml`](https://github.com/irtlab/lost/blob/main/data/compose.yml) by default. This file is stored in Git.
 
 ```console
 $ lost-model compose
@@ -66,6 +66,6 @@ Writing output to /home/janakj/lost/data/compose.yml...
 Writing URL map to /home/janakj/lost/data/url-map.json
 ```
 
-The command also generates a URL mapping JSON file in `data/url-map.json` by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
+The command also generates a URL mapping JSON file in [`data/url-map.json`](https://github.com/irtlab/lost/blob/main/data/url-map.json) by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
 
 
