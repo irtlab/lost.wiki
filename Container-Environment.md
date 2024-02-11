@@ -159,3 +159,11 @@ Run `make docker` to rebuild all LoST-related containers. You may need to rebuil
   * Refresh (re-download) GeoJSON files from OpenStreetMap
   * Modify the database schema in `scripts/sql`
   * Update the url-map.json file by running `lost-model compose`
+
+## Running a Development Instance
+
+Suppose you want to replace the LoST server for us-ny with your own development instance running on the host so that the root US server would forward requests for the NY state to your development instance:
+  * Stop the us-ny LoST server container: `docker stop lost-us-ny`
+  * Lookup the server's port number in the compose.yml file
+  * Start your development server and configure it to listen the port and connect to the us-ny server's database:
+    `lost-server --db-url "user=lost-server host=/run/postgresql/server/us/ny dbname=lost" start -p 5132` 
