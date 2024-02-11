@@ -1,8 +1,8 @@
-This page describes the Docker-based virtual environment that can instantiate a hierarchy of LoST servers, responders, and publishers. This environment can be used for prototyping, testing, and performance evaluation.
+This page describes the Docker-based container environment that can instantiate a hierarchy of LoST servers, responders, and publishers. This environment can be used for prototyping, testing, and performance evaluation.
 
 # The Model
 
-The entire hierarchy is described by a model stored in [data/model.json](https://github.com/irtlab/lost/blob/main/data/model.json). This file represents the single source of truth. All other files (Docker compose file, data to include in Docker containers) are generated from it. The model file consists of a hierarchy (tree) of records. Each record is a JSON object with a few attributes. If a record has children records, as is the case for the root or US servers, for example, then the record has a property called "children", for example:
+The entire hierarchy is described by a model stored in [model.json](https://github.com/irtlab/lost/blob/main/model.json). This file represents the single source of truth. All other files (Docker compose file, data to include in Docker containers) are generated from it. The model file consists of a hierarchy (tree) of records. Each record is a JSON object with a few attributes. If a record has children records, as is the case for the root or US servers, for example, then the record has a property called "children", for example:
 ```json
 {
     "$port"      : 5000,
@@ -56,17 +56,17 @@ Commands:
 
 ## Generating Docker Compose File
 
-The lost-model command "compose" generates a Docker Compose YAML file out of the model and a Jinja2 template file stored in `data/compose.yml.jinja2`. The compose file is written to [`data/compose.yml`](https://github.com/irtlab/lost/blob/main/data/compose.yml) by default. This file is stored in Git.
+The lost-model command "compose" generates a Docker Compose YAML file out of the model and a Jinja2 template file stored in `compose.yml.jinja2`. The compose file is written to [`compose.yml`](https://github.com/irtlab/lost/blob/main/compose.yml) by default. This file is stored in Git.
 
 ```console
 $ lost-model compose
-Loading model file /home/janakj/lost/data/model.json...
-Reading template /home/janakj/lost/data/compose.yml.jinja2...
-Writing output to /home/janakj/lost/data/compose.yml...
-Writing URL map to /home/janakj/lost/data/url-map.json
+Loading model file /home/janakj/lost/model.json...
+Reading template /home/janakj/lost/compose.yml.jinja2...
+Writing output to /home/janakj/lost/compose.yml...
+Writing URL map to /home/janakj/lost/url-map.json
 ```
 
-The command also generates a URL mapping JSON file in [`data/url-map.json`](https://github.com/irtlab/lost/blob/main/data/url-map.json) by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
+The command also generates a URL mapping JSON file in [`url-map.json`](https://github.com/irtlab/lost/blob/main/url-map.json) by default. This file maps geographic objects (polygons) to LoST server URLs. This is included in the LoST server Docker container. The LoST server loads this file into the mapping table when started for the first time.
 
 ## Fetching OpenStreetMap Polygons
 
@@ -74,7 +74,7 @@ The LoST server Docker container includes GeoJSON boundary polygons for known co
 
 ```console
 $ lost-model fetchall
-Loading model file /home/janakj/lost/data/model.json...
+Loading model file /home/janakj/lost/model.json...
 Downloading United States.../home/janakj/lost/data/world/us.geojson
 Downloading Alabama.../home/janakj/lost/data/world/us/al.geojson
 Downloading Alaska.../home/janakj/lost/data/world/us/ak.geojson
@@ -87,7 +87,7 @@ The polygons will be saved under `data/world` in the Git repository. The data is
 
 # Docker Containers
 
-The Docker Compose file [`data/compose.yml`](https://github.com/irtlab/lost/blob/main/data/compose.yml) creates the following entities:
+The Docker Compose file [`compose.yml`](https://github.com/irtlab/lost/blob/main/compose.yml) creates the following entities:
   * One LoST resolver
   * One root LoST server for the entire world
   * One LoST server for the United States
