@@ -22,7 +22,7 @@ create        index shape_attrs_idx on shape using gin(attrs);
 
 ## Server tables
 
-The main LoST server table is called mapping. This table maps shapes to downstream LoST server URIs stored in an attribute called "uri" in the attrs column.
+The main LoST server table is called mapping. This table maps shapes to downstream LoST server URIs stored in an attribute called "uri" in the attrs column. The shapes represent service areas of the downstream LoST servers. The shapes are referenced in the shape table.
 
 ```sql
 create table mapping (
@@ -35,7 +35,57 @@ create table mapping (
 );
 ```
 
-
 ## Resolver Tables
 
- 
+Resolvers use the tables in the resolver schema. These tables represent the data used by LoST resolvers to interpret queries submitted by applications. Those queries refer to geographic objects by name.
+
+The table feature contains geographic features (e.g., buildings) downloaded from OpenStreetMap. This table references the shape table. The objects in this table are hierarchically organized, i.e., have a parent-child relationship.
+
+```sql
+create table feature (
+    id             uuid        primary key default public.uuid_generate_v4(),
+    type           feature_t,
+    name           text        not null,
+    parent         uuid        references feature(id),
+    vertical_range text,
+    indoor         bool        default 't',
+    shape          uuid        references public.shape(id) on delete set null,
+    control_points text[],
+    created        timestamptz not null default current_timestamp,
+    image          text,
+    transform      text,
+    attrs          jsonb       not null default '{}'::jsonb
+);
+```
+The control_point table contains coordinates of reference control points in raster images representing floor plans.
+
+```sql
+create table control_point (
+    id          uuid                   primary key default public.uuid_generate_v4(),
+    coordinates public.geometry(point)
+);
+```
+
+The coordinate_tranform table describes a coordinate transformation that orients a floor plan raster image in the world so that it could be overlaid over an OpenStreetMap map. 
+
+```sql
+create table coordinate_transform (
+    id            uuid  primary key default public.uuid_generate_v4(),
+    control_links jsonb not null
+);
+```
+
+The raster_image table contains metadata about raster images (floorplans) uploaded to the resolver.
+```sql
+create table raster_image (
+    id          uuid        primary key default public.uuid_generate_v4(),
+    name        text,
+    file_name   text        not null,
+    width       integer     check (width > 0) not null,
+    height      integer     check (height > 0) not null,
+    size        integer     check (size > 0) not null,
+    storage_ref text        not null,
+    created     timestamptz not null default current_timestamp,
+    updated     timestamptz not null default current_timestamp
+);
+```
