@@ -34,6 +34,7 @@ The following properties are supported:
 | loadShapes | Yes       | string  | A glob pattern of .geojson files to load into the server          |
 | children   | No        | object  | A dictionary (object) of children objects                         |
 | profile    | Yes       | string  | A profile to apply to the generated docker compose service        |
+| redirect   | Yes       | boolean | Set to "true" to enable the redirection mode on a LoST server     |
 
 # Model Utility
 
