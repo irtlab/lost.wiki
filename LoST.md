@@ -17,3 +17,8 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
   * RFC 5870: A Uniform Resource Identifier for Geographic Locations ('geo' URI)
   * RFC 6197: Location-to-Service Translation (LoST) Service List Boundary Extension
   * RFC 6451: Location-to-Service Translation (LoST) Protocol Extensions
+  * RFC 5223: Discovering Location-to-Service Translation (LoST) Servers Using the Dynamic Host Configuration Protocol (DHCP)
+  * RFC 6739: Synchronizing Service Boundaries and <mapping> Elements Based on the Location-to-Service Translation (LoST) Protocol
+  * https://ng911ioc.org/wp-content/uploads/2020/11/Forest-Guide-RFP-11-20-2020.pdf
+  * RFC 7840: A Routing Request Extension for the HTTP-Enabled Location Delivery (HELD) Protocol
+  * https://www.oregon.gov/oem/Documents/NENA-FIS_for_i3_Solution.pdf
