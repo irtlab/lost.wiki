@@ -151,3 +151,11 @@ Each volume has a "role" label which is set to one of "resolver", "server", "pub
 docker volume prune -a --filter "label=role=server"
 ```
 The above command will wipe out all LoST server data, but it will retain the databases of LoST resolver and other entity types.
+
+## Rebuilding the Containers
+
+Run `make docker` to rebuild all LoST-related containers. You may need to rebuild if you:
+  * Modify the Python source code
+  * Refresh (re-download) GeoJSON files from OpenStreetMap
+  * Modify the database schema in `scripts/sql`
+  * Update the url-map.json file by running `lost-model compose`
