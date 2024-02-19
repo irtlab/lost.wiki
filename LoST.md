@@ -10,8 +10,16 @@ The LoST specification only defines the syntax and semantics of requests and res
 
 The LoST protocol is extensible. Two extensions have been defined so far. RFC 6197 \[[RFC 6197](https://datatracker.ietf.org/doc/html/rfc6179)\] specifies how a LoST server communicates the service boundary of a listed service to the client. RFC 6451 \[[RFC 6451](https://datatracker.ietf.org/doc/html/rfc6451)\] defines additional mapping parameters to allow a LoST client to obtain $N$ nearest services, services within a distance $X$, or list services that serve a particular location or area. This extension makes the LoST framework applicable in other application domains, e.g., discovering the nearest restaurants or restaurants that serve a particular area.
 
-  * [RFC 5222](https://datatracker.ietf.org/doc/html/rfc5222): LoST: A Location-to-Service Translation Protocol
-  * [RFC 5012](https://datatracker.ietf.org/doc/html/rfc5012): Requirements for Emergency Context Resolution with Internet Technologies
+  * Data Formats
+    * GML
+    * PIDF (privacy-sensitive presence information)
+      * PIDF-LO: [RFC 4119](https://datatracker.ietf.org/doc/html/rfc4119): A Presence-based GEOPRIV Location Object Format
+    
+  * Protocols
+    * [RFC 5012](https://datatracker.ietf.org/doc/html/rfc5012): Requirements for Emergency Context Resolution with Internet Technologies
+      * [RFC 5222](https://datatracker.ietf.org/doc/html/rfc5222): LoST: A Location-to-Service Translation Protocol
+
+
   * [RFC 5582](https://datatracker.ietf.org/doc/html/rfc5582): Location-to-URL Mapping Architecture and Framework
   * [RFC 7946](https://datatracker.ietf.org/doc/html/rfc7946): GeoJSON (RFC 7493)
   * [RFC 5870](https://datatracker.ietf.org/doc/html/rfc5870): A Uniform Resource Identifier for Geographic Locations ('geo' URI)
