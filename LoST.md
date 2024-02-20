@@ -31,3 +31,4 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
   * https://ng911ioc.org/wp-content/uploads/2020/11/Forest-Guide-RFP-11-20-2020.pdf
   * [RFC 7840](https://datatracker.ietf.org/doc/rfc7840): A Routing Request Extension for the HTTP-Enabled Location Delivery (HELD) Protocol
   * https://www.oregon.gov/oem/Documents/NENA-FIS_for_i3_Solution.pdf
+  * https://datatracker.ietf.org/doc/html/rfc5031
