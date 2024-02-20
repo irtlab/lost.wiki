@@ -15,11 +15,13 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
     * **PIDF**: [RFC 3863](https://datatracker.ietf.org/doc/rfc3863): Presence Information Data Format ([requirements](https://datatracker.ietf.org/doc/html/rfc3693))
       * **PIDF-LO**: [RFC 4119](https://datatracker.ietf.org/doc/rfc4119): A Presence-based GEOPRIV Location Object Format
     * [URN for well-known services](https://datatracker.ietf.org/doc/html/rfc5031)
-    
   * Protocols
     * [RFC 5012](https://datatracker.ietf.org/doc/rfc5012): Requirements for Emergency Context Resolution with Internet Technologies
       * [RFC 5222](https://datatracker.ietf.org/doc/rfc5222): LoST: A Location-to-Service Translation Protocol
-
+  * Obtaining Location
+    * Geopriv Layer 7 Location Configuration Protocol
+      * [Problem Statement and Requirements](https://datatracker.ietf.org/doc/html/rfc5687)
+      * [HTTP-Enabled Location Deliver (HELD)](https://datatracker.ietf.org/doc/html/rfc5985)
 
   * [RFC 5582](https://datatracker.ietf.org/doc/rfc5582): Location-to-URL Mapping Architecture and Framework
   * [RFC 7946](https://datatracker.ietf.org/doc/rfc7946): GeoJSON (RFC 7493)
@@ -32,3 +34,4 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
   * [RFC 7840](https://datatracker.ietf.org/doc/rfc7840): A Routing Request Extension for the HTTP-Enabled Location Delivery (HELD) Protocol
   * https://www.oregon.gov/oem/Documents/NENA-FIS_for_i3_Solution.pdf
   * https://datatracker.ietf.org/doc/html/rfc5031
+  * https://datatracker.ietf.org/doc/html/rfc5012
