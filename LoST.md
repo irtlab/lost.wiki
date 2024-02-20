@@ -12,7 +12,7 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
 
   * **Data Formats**
     * **GML**
-    * **PIDF**: [RFC 3863](https://datatracker.ietf.org/doc/rfc3863): Presence Information Data Format
+    * **PIDF**: [RFC 3863](https://datatracker.ietf.org/doc/rfc3863): Presence Information Data Format ([requirements](https://datatracker.ietf.org/doc/html/rfc3693))
       * **PIDF-LO**: [RFC 4119](https://datatracker.ietf.org/doc/rfc4119): A Presence-based GEOPRIV Location Object Format
     
   * Protocols
