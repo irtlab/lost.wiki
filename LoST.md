@@ -35,3 +35,6 @@ The LoST protocol is extensible. Two extensions have been defined so far. RFC 61
   * https://www.oregon.gov/oem/Documents/NENA-FIS_for_i3_Solution.pdf
   * https://datatracker.ietf.org/doc/html/rfc5031
   * https://datatracker.ietf.org/doc/html/rfc5012
+  * https://datatracker.ietf.org/doc/draft-ietf-ecrit-similar-location/
+  * https://www.ietf.org/archive/id/draft-ietf-ecrit-lost-planned-changes-09.txt
+  * https://cdn.ymaws.com/www.nena.org/resource/resmgr/standards/NENA-STA-010.3e-2021_i3_Stan.pdf
